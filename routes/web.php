@@ -1,55 +1,18 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\PageController;
-use App\Models\Berita;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/berita', function () {
-    $beritas = Berita::latest()->get();
-
-    return view('berita.index', compact('beritas'));
-})->name('berita');
-
-Route::view('/', 'portfolio')->name('home');
-
-Route::get('/', function () {
-    return view('home');
-})->name('home');
-
-Route::get('/profile', function () {
-    return view('profile');
-})->name('profile');
-
-Route::get('/berita', function () {
-    return view('berita');
-})->name('berita');
-
-Route::get('/', function () {
-    return view('home', [
-        "title" => "home"
-    ]);
-});
-
-Route::get('/Profile', function () {
-    return view('Profile', [
-        "title" => "profile",
-        "name" => "m ghiffari",
-        "nim" => "13242520064",
-        "prodi" => "teknologi informasi"
-    ]);
-});
-
-Route::get('/profile', function () {
-    return view('profile', [
-        'name'  => 'm ghiffari',
-        'nim'   => '13242520064',
-        'prodi' => 'teknologi informasis'
-    ]);
-});
-
+// Halaman utama portofolio
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/profile', [PageController::class, 'profile'])->name('profile');
 Route::get('/berita', [PageController::class, 'berita'])->name('berita');
 
+// Data mahasiswa
 Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
+Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('mahasiswa.tambah');
+Route::post('/mahasiswa', [MahasiswaController::class, 'store'])->name('mahasiswa.store');
+Route::get('/mahasiswa/{mahasiswa}/edit', [MahasiswaController::class, 'edit'])->name('mahasiswa.edit');
+Route::put('/mahasiswa/{mahasiswa}', [MahasiswaController::class, 'update'])->name('mahasiswa.update');
+Route::delete('/mahasiswa/{mahasiswa}', [MahasiswaController::class, 'destroy'])->name('mahasiswa.destroy');

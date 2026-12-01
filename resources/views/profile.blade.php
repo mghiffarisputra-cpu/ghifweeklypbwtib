@@ -63,15 +63,15 @@
 
                     <div class="p-4 p-md-5">
                         <div class="profile-detail-item">
-                            <p class="mb-0 fw-semibold">Nama: M Ghiffari</p>
+                            <p class="mb-0 fw-semibold">Nama: {{ $name ?? 'M Ghiffari' }}</p>
                         </div>
 
                         <div class="profile-detail-item">
-                            <p class="mb-0 fw-semibold">NIM: 13242520064</p>
+                            <p class="mb-0 fw-semibold">NIM: {{ $nim ?? '13242520064' }}</p>
                         </div>
 
                         <div class="profile-detail-item">
-                            <p class="mb-0 fw-semibold">Prodi: Teknologi Informasi</p>
+                            <p class="mb-0 fw-semibold">Prodi: {{ $prodi ?? 'Teknologi Informasi' }}</p>
                         </div>
                     </div>
                 </div>

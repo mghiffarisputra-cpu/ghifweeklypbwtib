@@ -46,65 +46,36 @@
         </div>
 
         <div class="row g-4">
-            <div class="col-md-6 col-lg-4">
-                <div class="card berita-card h-100 shadow-sm">
-                    <div class="card-body p-4 d-flex flex-column">
-                        <div>
-                            <span class="badge text-bg-primary berita-badge mb-3">
-                                Laravel
-                            </span>
+            @forelse ($beritas as $berita)
+                <div class="col-md-6 col-lg-4">
+                    <div class="card berita-card h-100 shadow-sm">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div>
+                                <span class="badge text-bg-primary berita-badge mb-3">
+                                    Berita
+                                </span>
+                            </div>
+
+                            <h2 class="h5 fw-bold mb-2">{{ $berita->judul }}</h2>
+
+                            <p class="text-secondary mb-3" style="line-height: 1.65;">
+                                {{ Illuminate\Support\Str::limit($berita->konten, 160) }}
+                            </p>
+
+                            <div class="mt-auto d-flex justify-content-between small text-secondary">
+                                <span>{{ $berita->penulis }}</span>
+                                <span>{{ optional($berita->created_at)->format('d M Y') }}</span>
+                            </div>
                         </div>
-
-                        <h2 class="h5 fw-bold mb-2">Mengenal Laravel 12</h2>
-
-                        <p class="text-secondary mb-0" style="line-height: 1.65;">
-                            Laravel adalah framework PHP yang
-                            membantu pengembangan aplikasi web
-                            dengan struktur yang terorganisasi.
-                        </p>
                     </div>
                 </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="card berita-card h-100 shadow-sm">
-                    <div class="card-body p-4 d-flex flex-column">
-                        <div>
-                            <span class="badge text-bg-success berita-badge mb-3">
-                                Bootstrap
-                            </span>
-                        </div>
-
-                        <h2 class="h5 fw-bold mb-2">Membuat Website Responsif</h2>
-
-                        <p class="text-secondary mb-0" style="line-height: 1.65;">
-                            Bootstrap menyediakan komponen dan
-                            sistem grid untuk membuat tampilan
-                            website yang menyesuaikan layar.
-                        </p>
+            @empty
+                <div class="col-12">
+                    <div class="alert alert-info mb-0">
+                        Belum ada berita yang tersimpan.
                     </div>
                 </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="card berita-card h-100 shadow-sm">
-                    <div class="card-body p-4 d-flex flex-column">
-                        <div>
-                            <span class="badge text-bg-warning berita-badge mb-3">
-                                Programming
-                            </span>
-                        </div>
-
-                        <h2 class="h5 fw-bold mb-2">Belajar Pemrograman Web</h2>
-
-                        <p class="text-secondary mb-0" style="line-height: 1.65;">
-                            Latihan secara rutin dan membangun
-                            proyek kecil dapat membantu meningkatkan
-                            keterampilan pemrograman.
-                        </p>
-                    </div>
-                </div>
-            </div>
+            @endforelse
         </div>
     </div>
 </section>

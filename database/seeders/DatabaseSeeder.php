@@ -2,17 +2,15 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use App\Models\Berita;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
-
 {
     public function run(): void
     {
-     
         User::firstOrCreate(
             ['email' => 'admin@example.com'],
             [
@@ -21,7 +19,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-    
         User::firstOrCreate(
             ['email' => 'test@example.com'],
             [
@@ -30,7 +27,11 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Membuat 10 berita menggunakan Factory
-        Berita::factory(10)->create();
+        // Membuat 10 berita menggunakan Factory jika belum ada data
+        if (Berita::count() === 0) {
+            Berita::factory(10)->create();
+        }
+
+        $this->call(MahasiswaSeeder::class);
     }
 }
