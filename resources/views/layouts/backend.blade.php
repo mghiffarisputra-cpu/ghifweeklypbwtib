@@ -105,6 +105,21 @@
                             Kembali ke Website
                         </a>
                     </li>
+
+                    @auth
+                        <li class="nav-item d-flex align-items-center gap-2 ms-lg-2">
+                            <span class="navbar-text small text-white-50">
+                                {{ auth()->user()->name }}
+                            </span>
+
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-sm btn-outline-light">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+                    @endauth
                 </ul>
             </div>
         </div>

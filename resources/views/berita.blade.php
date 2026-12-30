@@ -41,7 +41,7 @@
             <h1 class="fw-bold mb-1">Berita dan Artikel</h1>
 
             <p class="text-secondary mb-0">
-                Catatan seputar pemrograman dan teknologi informasi.
+                Kumpulan cerita dan artikel seputar Spider-Man, Avengers, dan para superhero lainnya.
             </p>
         </div>
 

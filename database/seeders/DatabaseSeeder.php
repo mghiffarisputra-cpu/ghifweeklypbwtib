@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Berita;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -11,26 +10,31 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::firstOrCreate(
+        $admin = User::firstOrCreate(
             ['email' => 'admin@example.com'],
             [
                 'name' => 'Admin',
                 'password' => Hash::make('password'),
+                'role' => User::ROLE_ADMIN,
             ]
         );
+
+        // Pastikan akun admin lama juga mendapat role admin setelah migrasi.
+        if ($admin->role !== User::ROLE_ADMIN) {
+            $admin->update(['role' => User::ROLE_ADMIN]);
+        }
 
         User::firstOrCreate(
             ['email' => 'test@example.com'],
             [
                 'name' => 'Test User',
                 'password' => Hash::make('password'),
+                'role' => User::ROLE_USER,
             ]
         );
 
-        // Membuat 10 berita menggunakan Factory jika belum ada data
-        if (Berita::count() === 0) {
-            Berita::factory(10)->create();
-        }
+        // Membuat berita dan artikel bertema superhero
+        $this->call(BeritaSeeder::class);
 
         $this->call(MahasiswaSeeder::class);
     }

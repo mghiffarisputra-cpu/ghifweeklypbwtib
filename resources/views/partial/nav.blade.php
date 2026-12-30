@@ -42,13 +42,36 @@
                     </a>
                 </li>
 
-                <li class="nav-item">
-                    <a
-                        class="nav-link {{ request()->routeIs('mahasiswa*') ? 'active fw-bold' : '' }}"
-                        href="{{ route('mahasiswa') }}">
-                        Mahasiswa
-                    </a>
-                </li>
+                @auth
+                    @if (auth()->user()->isAdmin())
+                        <li class="nav-item">
+                            <a
+                                class="nav-link {{ request()->routeIs('mahasiswa*', 'admin.*') ? 'active fw-bold' : '' }}"
+                                href="{{ route('admin.dashboard') }}">
+                                Backend
+                            </a>
+                        </li>
+                    @endif
+
+                    <li class="nav-item d-flex align-items-center gap-2">
+                        <span class="navbar-text small">{{ auth()->user()->name }}</span>
+
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                @else
+                    <li class="nav-item">
+                        <a
+                            class="nav-link {{ request()->routeIs('login') ? 'active fw-bold' : '' }}"
+                            href="{{ route('login') }}">
+                            Login
+                        </a>
+                    </li>
+                @endauth
             </ul>
         </div>
     </div>
